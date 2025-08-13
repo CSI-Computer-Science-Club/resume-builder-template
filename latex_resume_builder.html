@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaTeX Resume Builder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: #374151;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .page {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Home Page Styles */
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #1f2937;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #6b7280;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 80px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 24px;
+        }
+
+        /* Form Page Styles */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-section {
+            background: white;
+            margin-bottom: 30px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-section h2 {
+            color: #1f2937;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .add-button {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .add-button:hover {
+            background: #059669;
+        }
+
+        .ai-button {
+            background: #f59e0b;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .ai-button:hover {
+            background: #d97706;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .template-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .template-card:hover {
+            border-color: #4f46e5;
+            transform: translateY(-2px);
+        }
+
+        .template-preview {
+            width: 100%;
+            height: 120px;
+            background: #f3f4f6;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+        }
+
+        /* Skills Section Styles */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .skill-tag {
+            background: #4f46e5;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* About Page Styles */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .about-content h2 {
+            color: #1f2937;
+            margin: 30px 0 15px;
+        }
+
+        .about-content p {
+            color: #4b5563;
+            margin-bottom: 20px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">🎓 Resume Builder</div>
+            <div class="nav-links">
+                <span class="nav-link active" onclick="showPage('home')">Home</span>
+                <span class="nav-link" onclick="showPage('form')">Create Resume</span>
+                <span class="nav-link" onclick="showPage('about')">About</span>
+            </div>
+        </nav>
+
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>LaTeX Resume Builder</h1>
+                <p>Create professional, ATS-friendly resumes with AI-powered assistance. Upload your existing resume or start from scratch with our intelligent form builder.</p>
+                <button class="cta-button" onclick="showTemplateModal()">Get Started</button>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Upload & Parse</h3>
+                    <p>Upload your existing resume in PDF, DOCX, or TXT format and let our AI extract and organize your information automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Enhancement</h3>
+                    <p>Get intelligent suggestions to improve your bullet points, optimize for ATS systems, and enhance your professional presentation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>LaTeX Quality</h3>
+                    <p>Generate professional, pixel-perfect PDF resumes using LaTeX formatting that stands out to employers.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Page -->
+        <div id="form" class="page">
+            <div class="form-container">
+                <h1 style="text-align: center; margin-bottom: 40px; color: #1f2937;">Build Your Resume</h1>
+
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h2>Personal Information</h2>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" class="form-control" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-control" placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" class="form-control" placeholder="(555) 123-4567">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>LinkedIn Profile</label>
+                        <div style="display: flex; align-items: center;">
+                            <input type="url" class="form-control" placeholder="https://linkedin.com/in/yourprofile">
+                            <label style="margin-left: 15px; margin-bottom: 0;">
+                                <input type="checkbox"> Is Link?
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="form-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0;">Education</h2>
+                        <button class="add-button">Add New Education</button>
+                    </div>
+                    <div class="form-group">
+                        <label>School Name</label>
+                        <input type="text" class="form-control" placeholder="University/College Name">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Major</label>
+                            <input type="text" class="form-control" placeholder="Computer Science">
+                        </div>
+                        <div class="form-group">
+                            <label>Degree Type</label>
+                            <input type="text" class="form-control" placeholder="Bachelor of Science">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="date" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox"> Currently Attending?
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>GPA (Optional)</label>
+                        <input type="text" class="form-control" placeholder="3.8/4.0">
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="form-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0;">Experience</h2>
+                        <button class="add-button">Add New Experience</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Role/Position</label>
+                        <input type="text" class="form-control" placeholder="Software Engineer Intern">
+                    </div>
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input type="text" class="form-control" placeholder="Tech Company Inc.">
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" class="form-control" placeholder="City, State">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>From</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>To</label>
+                            <input type="date" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox"> Currently Working Here?
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>Description <button class="ai-button">AI Suggestions</button></label>
+                        <textarea class="form-control" rows="4" placeholder="Describe your role and achievements..."></textarea>
+                        <button class="add-button" style="margin-top: 10px;">Add New Bullet Point</button>
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                <div class="form-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0;">Projects</h2>
+                        <button class="add-button">Add New Project</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Project Name</label>
+                        <input type="text" class="form-control" placeholder="E-commerce Web Application">
+                    </div>
+                    <div class="form-group">
+                        <label>Link/GitHub URL</label>
+                        <input type="url" class="form-control" placeholder="https://github.com/username/project">
+                    </div>
+                    <div class="form-group">
+                        <label>Technologies Used</label>
+                        <div class="skills-container">
+                            <div class="skill-category">
+                                <h4>Add Skills</h4>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">Python</span>
+                                    <span class="skill-tag">React</span>
+                                    <span class="skill-tag">SQL</span>
+                                    <span class="skill-tag">JavaScript</span>
+                                </div>
+                                <button class="add-button" style="margin-top: 10px;">+ Add Skill</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>From</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>To</label>
+                            <input type="date" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description <button class="ai-button">Refine with AI</button></label>
+                        <textarea class="form-control" rows="4" placeholder="Describe your project and key achievements..."></textarea>
+                        <button class="add-button" style="margin-top: 10px;">Add New Bullet Point</button>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0;">Skills</h2>
+                        <button class="add-button">Add Skill Category</button>
+                    </div>
+                    <div class="skills-container">
+                        <div class="skill-category">
+                            <h4>Programming Languages</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">Java</span>
+                                <span class="skill-tag">C++</span>
+                            </div>
+                            <button class="add-button" style="margin-top: 10px;">+ Add Skill</button>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Frameworks & Tools</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">Node.js</span>
+                                <span class="skill-tag">Git</span>
+                            </div>
+                            <button class="add-button" style="margin-top: 10px;">+ Add Skill</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Sections -->
+                <div class="form-section">
+                    <h2>Leadership, Extracurriculars, Associations, Achievements</h2>
+                    <div class="form-group">
+                        <label>Content <button class="ai-button">AI Suggestions</button></label>
+                        <textarea class="form-control" rows="6" placeholder="Add any leadership roles, extracurricular activities, professional associations, or achievements..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="cta-button" style="font-size: 1.2rem; padding: 20px 40px;">Generate Resume PDF</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+            <div class="about-content">
+                <h1 style="text-align: center; margin-bottom: 40px; color: #1f2937;">About Our Project</h1>
+                
+                <h2>Mission</h2>
+                <p>The LaTeX Resume Builder is both a practical application and an educational initiative designed to provide computer science students with real-world collaborative development experience while creating a functional tool that helps students generate professional, ATS-friendly resumes.</p>
+
+                <h2>Key Features</h2>
+                <p>Our application combines modern web technologies with AI-powered assistance to make resume creation seamless. Users can upload existing resumes for automatic parsing and enhancement, or start from scratch with our intelligent form builder. The final output is a professionally formatted LaTeX-generated PDF that meets industry standards.</p>
+
+                <h2>Technology Stack</h2>
+                <p>Built with React.js and Next.js on the frontend, Node.js and Express.js on the backend, and integrated with AI services for content enhancement. The application uses LaTeX for professional document generation and supports multiple file formats for resume upload and parsing.</p>
+
+                <h2>Development Team</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">FE</div>
+                        <h4>Frontend Team</h4>
+                        <p>2-3 members working on React components, UI/UX, and user interface development</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">BE</div>
+                        <h4>Backend Team</h4>
+                        <p>3-4 members handling API development, LaTeX processing, and document parsing</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">AI</div>
+                        <h4>AI Integration</h4>
+                        <p>1-2 members focusing on AI API integration and intelligent content processing</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">FS</div>
+                        <h4>Full-Stack Integration</h4>
+                        <p>1-2 members coordinating system integration and deployment</p>
+                    </div>
+                </div>
+
+                <h2>Learning Objectives</h2>
+                <p>This project provides hands-on experience in modern web development practices, component-based frontend development, RESTful API design, document processing, AI integration, and collaborative development with Git. Team members gain valuable experience in project management and sprint methodology while building a real-world application.</p>
+
+                <h2>Get Involved</h2>
+                <p>Whether you're a beginner looking to learn web development fundamentals or an advanced developer interested in AI integration and system architecture, there's a place for you on our team. Join us in creating a tool that will benefit students for years to come!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template Selection Modal -->
+    <div id="templateModal" class="modal">
+        <div class="modal-content">
+            <h2>Choose a Resume Template</h2>
+            <p>Select a professional template to get started with your resume</p>
+            
+            <div class="template-grid">
+                <div class="template-card" onclick="selectTemplate('modern')">
+                    <div class="template-preview">Modern</div>
+                    <h4>Modern Professional</h4>
+                    <p>Clean, contemporary design perfect for tech roles</p>
+                </div>
+                <div class="template-card" onclick="selectTemplate('classic')">
+                    <div class="template-preview">Classic</div>
+                    <h4>Classic Academic</h4>
+                    <p>Traditional format ideal for academic and research positions</p>
+                </div>
+                <div class="template-card" onclick="selectTemplate('minimal')">
+                    <div class="template-preview">Minimal</div>
+                    <h4>Minimal Clean</h4>
+                    <p>Simple, elegant design that highlights your content</p>
+                </div>
+            </div>
+            
+            <button class="cta-button" style="margin-top: 20px;" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Add active class to clicked nav link
+            event.target.classList.add('active');
+        }
+
+        function showTemplateModal() {
+            document.getElementById('templateModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('templateModal').classList.remove('active');
+        }
+
+        function selectTemplate(templateType) {
+            console.log('Selected template:', templateType);
+            closeModal();
+            showPage('form');
+            // Update nav link active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector('[onclick="showPage(\'form\')"]').classList.add('active');
+        }
+
+        // Add some interactive functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects and animations
+            const cards = document.querySelectorAll('.feature-card, .template-card, .team-member');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

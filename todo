@@ -1,0 +1,8 @@
+[] Set up project foundation and component architecture  
+[] Create unified Voltron form component with all sections
+[] Implement template selection modal and navigation
+[] Create improved home page with template modal
+[] Add about page and navigation system
+[] Implement file upload and parsing functionality
+[] Build template selection and preview system
+[] Add LaTeX compilation API routes
